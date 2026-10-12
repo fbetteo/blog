@@ -1,4 +1,8 @@
 ---
+hide:
+  - navigation
+  - toc
+  - footer
 title: About Franco Betteo
 description: Franco Betteo is an AI engineer and senior data scientist who has worked at Nielsen, InsiteAI, and Despegar, and consults for retail and CPG teams.
 ---
@@ -18,7 +22,7 @@ For the University of Oxford, I developed educational materials for a machine le
 Besides client work, I build and run my own products:
 
 - [Download YouTube Transcripts](https://www.downloadyoutubetranscripts.com/): bulk transcript extraction from videos, channels, and playlists, with an API.
-- [Sports Jobs Online](https://sportsjobs.online): a job board for sports analytics and sports industry roles.
+- [Sports Jobs Online](https://sportsjobs.online): a job board for sports analytics and data roles.
 
 Running products with real users keeps me close to the practical side of software: reliability, cost, and whether people actually use what was built.
 

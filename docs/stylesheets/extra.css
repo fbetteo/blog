@@ -500,3 +500,19 @@ h2 {
 [data-md_color-scheme="slate"] .service-comparison td {
   border-color: #444;
 }
+/* Pages with the sidebar hidden (home, services, about): keep lines at a readable width */
+.md-sidebar--primary[hidden] ~ .md-content {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+/* Testimonial cards */
+.md-typeset .grid.testimonials {
+  grid-template-columns: 1fr;
+}
+.testimonials > ul > li {
+  font-style: italic;
+}
+.testimonials > ul > li strong {
+  font-style: normal;
+}

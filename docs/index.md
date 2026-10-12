@@ -1,4 +1,8 @@
 ---
+hide:
+  - navigation
+  - toc
+  - footer
 title: AI Consultant for Retail and CPG
 description: Franco Betteo helps retail and CPG teams evaluate and build useful AI and machine learning systems. See selected projects and ways to work together.
 ---
@@ -44,16 +48,21 @@ I built an image similarity system to help a retailer find related products in i
 
 ## What clients have said
 
-> “The educational materials Franco developed for our ML program were exceptional. A complex task successfully completed.”
->
-> — Ajit Jaokar, Fellow, Department of Engineering Science, University of Oxford
+<div class="grid cards testimonials" markdown>
 
-> “Franco developed the first MVP using Probabilistic Graphical Models to solve the main goal of Diggity.”
->
-> — Stephan, CEO, Diggity
-> "Working with Franco on our forecasting models gave us a competitive edge in our market."
->
-> — Juan Bujacich, Manager, Nielsen
+-   “The educational materials Franco developed for our ML program were exceptional. A complex task successfully completed.”
+
+    **Ajit Jaokar**, Fellow, Department of Engineering Science, University of Oxford
+
+-   “Franco developed the first MVP using Probabilistic Graphical Models to solve the main goal of Diggity.”
+
+    **Stephan**, CEO, Diggity
+
+-   “Working with Franco on our forecasting models gave us a competitive edge in our market.”
+
+    **Juan Bujacich**, Manager, Nielsen
+
+</div>
 
 ## Discuss a project
 

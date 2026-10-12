@@ -1,4 +1,8 @@
 ---
+hide:
+  - navigation
+  - toc
+  - footer
 title: AI Consulting Services for Retail and CPG
 description: Work with Franco Betteo on AI opportunity assessment, prototype development, or ongoing technical guidance for retail and CPG teams.
 ---
@@ -25,7 +29,7 @@ A one-off assessment is quoted based on the question, data, and deliverable.
 
 A prototype is a test of feasibility and value. Production deployment, monitoring, and support are scoped explicitly if needed.
 
-The current indicative project range is **$5,000–$100,000**. That range spans very different scopes; the proposal specifies deliverables and a price before work begins.
+The current indicative project range is **\$5,000–\$100,000**. That range spans very different scopes; the proposal specifies deliverables and a price before work begins.
 
 [See how I built an ecommerce image similarity system](projects/ecommerce-image-similarity.md)
 
@@ -33,13 +37,13 @@ The current indicative project range is **$5,000–$100,000**. That range spans 
 
 **For teams already building AI systems.** I can review architecture, evaluation, data quality, and delivery plans, or work alongside your team on a defined area. The cadence and responsibilities are agreed before work begins.
 
-For ongoing advisory work, the current indicative range is **$1,000–$3,000 per month**, depending on scope and access.
+For ongoing advisory work, the current indicative range is **\$1,000–\$3,000 per month**, depending on scope and access.
 
 ## Fractional Head of AI
 
 **For organizations that need ongoing AI leadership.** I can help set priorities, guide delivery, evaluate vendors, and support the team responsible for implementation. The role, decision rights, and time commitment are agreed in advance.
 
-The current indicative range is **$10,000–$20,000 per month**, based on responsibilities and time commitment.
+The current indicative range is **\$10,000–\$20,000 per month**, based on responsibilities and time commitment.
 
 ## How an engagement starts
 
