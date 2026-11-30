@@ -1,0 +1,1627 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A practical guide to building a demand forecasting model for retail: data aggregation, intermittent series, recursive forecasts, LightGBM, evaluation and deployment.">
+      
+      
+        <meta name="author" content="Franco Betteo">
+      
+      
+        <link rel="canonical" href="https://fbetteo.com/writing/2026/11/30/demand-forecasting-model/">
+      
+      
+        <link rel="prev" href="../../../../2025/08/16/showering/">
+      
+      
+      
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.49">
+    
+    
+      
+        <title>How to build a demand forecasting model: lessons from retail - Franco Betteo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.6f8fc17f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CFira+Code:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Fira Code"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-9PSZTJX51H"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-9PSZTJX51H",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-9PSZTJX51H",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+<meta name="google-site-verification" content="sTlnUEhcBU3K5YuzTyLOLr1IF6e9zoBRLK5w9Lm-AmQ" /><!-- Open Graph (LinkedIn, Facebook, Slack, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Franco Betteo">
+<meta property="og:title" content="How to build a demand forecasting model: lessons from retail">
+<meta property="og:description" content="A practical guide to building a demand forecasting model for retail: data aggregation, intermittent series, recursive forecasts, LightGBM, evaluation and deployment.">
+<meta property="og:url" content="https://fbetteo.com/writing/2026/11/30/demand-forecasting-model/">
+<meta property="og:image" content="https://fbetteo.com/writing/img/demand-forecast-seasonality.png">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@franbetteo">
+<meta name="twitter:title" content="How to build a demand forecasting model: lessons from retail">
+<meta name="twitter:description" content="A practical guide to building a demand forecasting model for retail: data aggregation, intermittent series, recursive forecasts, LightGBM, evaluation and deployment.">
+<meta name="twitter:image" content="https://fbetteo.com/writing/img/demand-forecast-seasonality.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="youtube" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-to-build-a-demand-forecasting-model-lessons-from-retail" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../../.." title="Franco Betteo" class="md-header__button md-logo" aria-label="Franco Betteo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Franco Betteo
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              How to build a demand forecasting model: lessons from retail
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="youtube" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../services/" class="md-tabs__link">
+        
+  
+    
+  
+  Services
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../../projects/" class="md-tabs__link">
+          
+  
+    
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../" class="md-tabs__link">
+          
+  
+    
+  
+  Writing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../../../about/" class="md-tabs__link">
+        
+  
+    
+  
+  About
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../../.." title="Franco Betteo" class="md-nav__button md-logo" aria-label="Franco Betteo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Franco Betteo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../services/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Services
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../../../projects/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Projects
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Writing
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Writing
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../good_resources/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Good resources
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Archive
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            Archive
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2026/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2026
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2025/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2025
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2024/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2024
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2022/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2022
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2021/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2021
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2020/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2020
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2019/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2019
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../archive/2018/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2018
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Categories
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Categories
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/ai/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AI
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/machine-learning/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Machine Learning
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/personal/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Personal
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/python/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Python
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/r/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    R
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/algebra/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    algebra
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/blog/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    blog
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/estadistica/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    estadistica
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/matematica/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    matematica
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../category/statistics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    statistics
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      The goal
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The goal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#situation-1-define-the-level-you-forecast-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      Situation 1: define the level you forecast at
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#situation-2-why-brand-level-and-not-sku-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      Situation 2: why brand level and not SKU level
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#situation-3-how-to-forecast-15-days-ahead" class="md-nav__link">
+    <span class="md-ellipsis">
+      Situation 3: how to forecast 15 days ahead
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Situation 3: how to forecast 15 days ahead">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regression-and-tree-based-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      Regression and tree-based models
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Regression and tree-based models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-1-one-model-per-horizon-direct-forecasting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Option 1: one model per horizon (direct forecasting)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-2-one-model-recursive-forecasting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Option 2: one model, recursive forecasting
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#time-series-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      Time series models
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-one-global-model-with-lightgbm" class="md-nav__link">
+    <span class="md-ellipsis">
+      How: one global model with LightGBM
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Evaluation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evaluation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-use-these-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to use these metrics
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deployment
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+  <div class="md-content md-content--post" data-md-component="content">
+    <div class="md-sidebar md-sidebar--post" data-md-component="sidebar" data-md-type="navigation">
+      <div class="md-sidebar__scrollwrap">
+        <div class="md-sidebar__inner md-post">
+          <nav class="md-nav md-nav--primary">
+            <div class="md-post__back">
+              <div class="md-nav__title md-nav__container">
+                <a href="../../../../" class="md-nav__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+                  <span class="md-ellipsis">
+                    Back to index
+                  </span>
+                </a>
+              </div>
+            </div>
+            
+              <div class="md-post__authors md-typeset">
+                
+                  <div class="md-profile md-post__profile">
+                    <span class="md-author md-author--long">
+                      <img src="https://cdn.sportsjobs.online/personal_profile_pic.jpg" alt="Franco Betteo">
+                    </span>
+                    <span class="md-profile__description">
+                      <strong>
+                        
+                          <a href="https://x.com/intent/follow?screen_name=franbetteo">Franco Betteo</a>
+                        
+                      </strong>
+                      <br>
+                      Creator
+                    </span>
+                  </div>
+                
+              </div>
+            
+            <ul class="md-post__meta md-nav__list">
+              <li class="md-nav__item md-nav__item--section">
+                <div class="md-post__title">
+                  <span class="md-ellipsis">
+                    Metadata
+                  </span>
+                </div>
+                <nav class="md-nav">
+                  <ul class="md-nav__list">
+                    <li class="md-nav__item">
+                      <div class="md-nav__link">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 19H5V8h14m-3-7v2H8V1H6v2H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1m-1 11h-5v5h5z"/></svg>
+                        <time datetime="2026-11-30 00:00:00+00:00" class="md-ellipsis">2026-11-30</time>
+                      </div>
+                    </li>
+                    
+                    
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 3v15h3V3zm3 2 4 13 3-1-4-13zM5 5v13h3V5zM3 19v2h18v-2z"/></svg>
+                          <span class="md-ellipsis">
+                            in
+                            
+                              <a href="../../../../category/machine-learning/">Machine Learning</a></span>
+                        </div>
+                      </li>
+                    
+                    
+                      
+                      <li class="md-nav__item">
+                        <div class="md-nav__link">
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8 8 8 0 0 0-8 8 8 8 0 0 0 8 8m0-18a10 10 0 0 1 10 10 10 10 0 0 1-10 10C6.47 22 2 17.5 2 12A10 10 0 0 1 12 2m.5 5v5.25l4.5 2.67-.75 1.23L11 13V7z"/></svg>
+                          <span class="md-ellipsis">
+                            
+                              11 min read
+                            
+                          </span>
+                        </div>
+                      </li>
+                    
+                  </ul>
+                </nav>
+              </li>
+            </ul>
+          </nav>
+          
+        </div>
+      </div>
+    </div>
+    <article class="md-content__inner md-typeset">
+      
+        
+
+
+<h1 id="how-to-build-a-demand-forecasting-model-lessons-from-retail">How to build a demand forecasting model: lessons from retail<a class="headerlink" href="#how-to-build-a-demand-forecasting-model-lessons-from-retail" title="Permanent link">&para;</a></h1>
+<p>I have worked with many retailers and large amounts of data. I've seen and tried different strategies to create good demand forecasting models and I'll try to explain here what worked best and what are complexities that I had to work around or make decisions about.</p>
+<p>You will see that at every step, a range of new questions appear and not being overwhelmed is a must to be able to keep going.</p>
+<!-- more -->
+
+<h2 id="the-goal">The goal<a class="headerlink" href="#the-goal" title="Permanent link">&para;</a></h2>
+<p>Usually a demand forecast model aims to predict the demand (sales) at some point in time in the future. Could be just one specific day, could be multiple days into the future. This is important, because some approaches can handle only some of those scenarios.</p>
+<p>So, let's say we want to predict sales for the next 15 days. We have transactional data (every customer purchase by product/SKU). What's important for the business?</p>
+<h3 id="situation-1-define-the-level-you-forecast-at">Situation 1: define the level you forecast at<a class="headerlink" href="#situation-1-define-the-level-you-forecast-at" title="Permanent link">&para;</a></h3>
+<p>We want to narrow down this and have a clear scope and be very specific.
+A better phrasing could be:</p>
+<blockquote>
+<p>We want to predict daily sales for the next 15 days at the store and brand level.</p>
+</blockquote>
+<p>Here we have our first problem to tackle. We need to go from transactional data to store-brand level data. I'm keeping it simple here, a real project might have sub brands, or multiple categories per brand (say Nike, but we have Nike Sports Men, Nike Sports Women, Nike Basketball Kids, etc).</p>
+<p>We can aggregate quantities quite easily (summing) but what about prices? Weighted mean sounds like a good option...</p>
+<p><strong>A good mental model to have here</strong> is that every entity to predict (brand sales by store for example) is an independent time series. So, you have as many time series to predict as store-brands... This is a number worth having in mind.</p>
+<p><img alt="Sketch of transactional sales data by date, store and SKU being aggregated into daily sales by store and brand, with the aggregated price left as an open question" src="../../../../img/demand-forecast-data-aggregation.png" /></p>
+<h3 id="situation-2-why-brand-level-and-not-sku-level">Situation 2: why brand level and not SKU level<a class="headerlink" href="#situation-2-why-brand-level-and-not-sku-level" title="Permanent link">&para;</a></h3>
+<p>Why brand level and not product level? Well, it depends on the business domain but at the product/SKU level a range of situations might happen:</p>
+<ol>
+<li>having too many SKUs -&gt; exponential growth of datasets</li>
+<li>SKUs not selling on a daily basis (intermittent time series)</li>
+<li>SKUs appearing and disappearing over time (products leave and get into the market)</li>
+</ol>
+<p>At a high level, I could say that this also depends on your team and infrastructure. So, if you have Walmart scale, you probably can handle very large datasets with distributed and high performance infrastructure, and have people working on subsets of the problem but let's assume you are not at that scale.</p>
+<p><strong>1) Data size.</strong> To properly train a model you need the full history of the product, including all those days where sales were 0 because that's valuable information and you will have 0 sales days in the future. However, transactional data doesn't have that, you only have sales, so when filling all the blank days with 0 you will increase the size of the data. How much depends on your specific data. At the SKU-store level this increase could be huge.</p>
+<p>Aggregating at the brand level can minimize this effect. Of course this depends on your specific question. What if you really need it at the product level? (another rabbit hole...)</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip for low resources</p>
+<p>You could train and predict at a higher level (brand) and decompose that prediction based on share by SKU, for example.</p>
+</div>
+<p><strong>2) Intermittent demand.</strong> SKUs that don't sell daily and hence have zeros are harder to predict. There are specific methods (Croston's), two-stage methods, etc. They also constrain the metrics available in some sense because MAPE (or any percentage based metric) can break. If reality is 0 and you predicted 1, percentage errors go crazy... and it's harder to optimize and evaluate. You can totally use other metrics but again, it's a small universe and you can spend days on intermittent data. I suggest trying to move into something less intermittent, especially if you have many brands or products to forecast.</p>
+<p>If you have only a few time series, then you can do specialized training and work with intermittent data if you are into that, but if you have hundreds or thousands of time series, then dealing with a mix of intermittent and regular time series could be a problem.</p>
+<p><strong>3) Products come and go.</strong> Brands stay over time despite their SKUs changing. It's more likely that a brand is quite stable despite the mix inside, and if it changes patterns then the model should eventually learn that. At the product level, if a SKU is dropped then you need to know that in advance to stop forecasting it, and what do you do when a new one enters the market? Another rabbit hole to explore...</p>
+<h3 id="situation-3-how-to-forecast-15-days-ahead">Situation 3: how to forecast 15 days ahead<a class="headerlink" href="#situation-3-how-to-forecast-15-days-ahead" title="Permanent link">&para;</a></h3>
+<p>How do we predict 15 consecutive days?
+It's not trivial because it depends on the family of models we use.</p>
+<h4 id="regression-and-tree-based-models">Regression and tree-based models<a class="headerlink" href="#regression-and-tree-based-models" title="Permanent link">&para;</a></h4>
+<p>Starting simple, we have our aggregated dataset by day, store, brand and price for example. We decide we want a baseline using linear regression to see how well we predict with a simple model.</p>
+<p>Without going into much detail yet about the features, we need the date in some way (day of the week, week of the year, other transformation) to take into account the time dependence of this problem and seasonality.</p>
+<p>We want to predict a new observation, sales of tomorrow. If we have the day of the week, week of the year and other features we can do that. And we could do that for every other date in the future. So we can prepare a dataset with the 15 days we want to predict, put the price and any other feature such as brand and store as categorical and predict.</p>
+<p>Now, that's rather simple in terms of features. A lot of demand forecast models rely on features about past performance such as lagged sales, average sales in the last X days, etc.
+We can create those features in the training dataset without problems.
+But if we have a feature that is average sales of the last 7 days, then we can create it for the next day prediction after our last training datapoint, but we can't for the day after that, because we don't know yet how much the brand will sell the day just after the last training datapoint. After that day, we can't create the features.</p>
+<h5 id="option-1-one-model-per-horizon-direct-forecasting">Option 1: one model per horizon (direct forecasting)<a class="headerlink" href="#option-1-one-model-per-horizon-direct-forecasting" title="Permanent link">&para;</a></h5>
+<p>Create one model per day after the last training data we want to predict. In this case, we would need to create 15 models. One for tomorrow, one for the next day, and so on.
+The features would be all the same. We can include the average of the last 7 days until the last day we have data, and with those features we estimate sales for every day after we want.
+It is expected that performance degrades as we move further away, like predicting 15 days into the future using data until today is probably harder than predicting tomorrow.
+We need to be very careful creating these models while putting together the training data, as every observation should have the right point in time value for each lagged or window feature.</p>
+<h5 id="option-2-one-model-recursive-forecasting">Option 2: one model, recursive forecasting<a class="headerlink" href="#option-2-one-model-recursive-forecasting" title="Permanent link">&para;</a></h5>
+<p>Create one model that predicts the next day sales and do a recursive forecast.
+We predict tomorrow and then we use that prediction as our estimate for the sales of that day. We can compute the average 7 days sales using that expected value and that way predict the day after, and so on.
+Again prediction is expected to degrade as we go further away. Any error in prediction will have a cumulative error as all predictions will be based on that. But we can keep only one model and we can predict as many days as we want. If for some reason we need 16 days, we don't need to train another model, we just need to extend the recursion one more day.</p>
+<p>A talk that helped me think about this: <a href="https://www.youtube.com/watch?v=y61MkqCw8_Q">Jean François Puget</a>.</p>
+<h4 id="time-series-models">Time series models<a class="headerlink" href="#time-series-models" title="Permanent link">&para;</a></h4>
+<p>Another approach is using time series models that kind of automatically handle the recursive issue and are able to predict well into the future out of the box, of course with higher uncertainty and lower performance as we move forward.
+This can work fine if you have one or a manageable amount of time series. As far as I know it's not trivial to predict thousands of independent time series.
+A time series needs its own parametrization and requires some care to define it and estimate it.
+One of the best resources to dig deeper is <a href="https://otexts.com/fpppy/">Rob Hyndman - Forecasting: Principles and Practice</a>.</p>
+<h2 id="how-one-global-model-with-lightgbm">How: one global model with LightGBM<a class="headerlink" href="#how-one-global-model-with-lightgbm" title="Permanent link">&para;</a></h2>
+<p>Back at the goal:</p>
+<blockquote>
+<p>We want to predict daily sales for the next 15 days at the store and brand level.</p>
+</blockquote>
+<p>If we have multiple (hundreds, thousands) of different store-brand combinations, my experience is that time series models could be a big headache if you need to manage them in some way independently. Even more, most of the approaches are individual and do not leverage having time series with similar patterns.</p>
+<p>One way to tackle this is to use a single machine learning model including all the data and having a way to get results for each "time series", like having features for each store and brand. In linear regression or tree-based methods it could be a categorical variable for each store and brand for instance. There are other approaches, such as including numerical representations of brands and stores instead.</p>
+<p>One of the most successful approaches is LightGBM, a gradient boosting library (same family as XGBoost). More in particular, there is a forecasting competition where in one edition they tackled this problem with a Walmart dataset.
+This is one of the best sources and there is a lot of literature around it worth the time:
+<a href="https://www.kaggle.com/c/m5-forecasting-accuracy">M5 Competition</a>.</p>
+<p>I recommend reading:</p>
+<ul>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0169207021001874">Makridakis 2020 - The M5 Accuracy competition: Results, findings and conclusions</a></li>
+</ul>
+<p>There are many more papers associated with the topic and how they developed models for the competition. Also there are notebooks from the top solutions sharing the code they used and write-ups.</p>
+<p>Some takeaways that helped me implement a model:</p>
+<ul>
+<li>LightGBM was used in many of the top performing solutions</li>
+<li>The recursive approach was also used</li>
+<li>Feature engineering is really important. Lagged variables, averages</li>
+<li>Seasonality shared across products is really helpful and is one of the main drivers</li>
+<li>Working with price is hard, do it carefully. Point in time price for the past is not trivial (promotions, etc) and having future price is also tricky sometimes.</li>
+<li>Embeddings for stores and brands (or categories) are useful and help with generalization</li>
+</ul>
+<h2 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h2>
+<p>If you take a look at the M5 competition you will see they use a custom weighted metric, which makes sense to have a single metric useful to evaluate thousands of competitors based only on the model.</p>
+<p>For my use case I kept it simpler, which I think should be the rule unless there is proof of a more complex alternative.</p>
+<p>For good intuition about performance and to have a simple metric that is also shareable with non technical people I used and recommend MAPE (Mean Absolute Percentage Error), basically, what's your average error in terms of percentage of sales.
+However, there are nuances to take into account, traps to avoid. It works well for large and aggregated categories where sales are more or less stable in terms of scale. For our main time series that handle most of the sales this was great, but it fails with low selling series or highly seasonal ones, as approaching 0 the errors get higher. If sales were 1 and you predict 3 you have a 200% error for that observation, which is kind of crazy, while 103 predicted vs 100 sold is only 3%.</p>
+<p>So, takeaway: be careful with intermittent time series, really low selling ones, or time series that go to 0 in a specific time of the year (bikinis during winter...).</p>
+<p><img alt="Daily sales and model predictions for a highly seasonal series over two years, with sales dropping close to zero for several months each year" src="../../../../img/demand-forecast-seasonality.png" /></p>
+<p>You can trade a bit of explainability for RMSE (Root Mean Squared Error), which is in absolute differences and not percentage. You can use it across the board but you probably need some reference to anchor the error and understand it.
+For the model itself it's a good error to optimize for / loss function.</p>
+<h3 id="how-to-use-these-metrics">How to use these metrics<a class="headerlink" href="#how-to-use-these-metrics" title="Permanent link">&para;</a></h3>
+<p>We have the metrics but how do we evaluate the model?
+We need a train-validation-test split ideally.
+Many things to mention here.</p>
+<p><strong>1) Use a time series split.</strong> When training the model (and doing parameter optimization) be sure to do a time series split. This is crucial and means that your train, validation and test splits are not random. They should be consecutive and time arranged. Train is the older data and validation comes after. You train the model on train data and evaluate on validation. This is the only way to have some real production data structure and you don't leak changes of behavior into your training data. If you do cross validation, you keep it this way.</p>
+<p><img alt="Time series cross validation: each fold trains on an expanding window of older data and tests on the period right after it" src="../../../../img/demand-forecast-time-series-split.png" /></p>
+<p><em>What I call validation could be test in this image.</em></p>
+<p><strong>2) Focus on the series that matter.</strong> You should probably pay more attention to the most important series for your use case and don't get crazy about errors in series that initially won't be highly inspected.</p>
+<p><img alt="Anonymized heatmap of forecast error by category: rows are high level categories such as Men, Women and Kids, columns are sub categories such as Running, Trekking and Basketball" src="../../../../img/demand-forecast-category-error.png" /></p>
+<p><em>Anonymized chart. You can visualize lots of time series this way and compare across categories. Each row corresponds to all the time series of a particular high level category such as Men. Each column is a sub category. Columns with multiple rows exist for both Men and Women, for instance.</em></p>
+<p><strong>3) Keep a final test set.</strong> After evaluating and getting hyperparameters using train and validation, you need to later evaluate on the test set, which is a set that was completely unused before, neither for training nor for evaluation during any stage. This is your final evaluation, it should be the most up to date data, and it will best reflect how your model performs on unseen data.</p>
+<p><strong>4) Evaluate what the business uses.</strong> Be creative and true to yourself regarding evaluation. Our goal was to predict 15 days in advance. We care about individual predictions but also about the aggregated level of the 15 days. We also created evaluations using the sum of the 15 days of predictions against real data. Maybe that's the most relevant value to look at!</p>
+<h2 id="deployment">Deployment<a class="headerlink" href="#deployment" title="Permanent link">&para;</a></h2>
+<p>Once you have a model trained and evaluated that you are happy with and you want to start using it for your goal, you need to deploy it somehow, somewhere. Many strategies here and it depends a lot on your organization, your stack, your people, etc.</p>
+<p>One way is to create an API that has the model loaded in memory and you can run inference based on parameters such as date, category, etc. This will get the data from the database, prepare the features to be in the same format the model expects them and run inference on that subset of data. Lots of flexibility depending on what you actually need. Some teams prefer feature stores instead of preprocessing on the fly. Others have strict needs and they don't need much flexibility around the parameters initially.</p>
+<p>If you know exactly what to run every day you can have a small workflow and run it on a cron job or with some scheduler. That's also deployment despite not having an API exposed.</p>
+<p>Or, as a different flavor, a CLI that is called on an instance that is spun up and shut down daily during a specific time range, which is enough to run the process.</p>
+<p>Many approaches are available, and they need to be customized for your specific needs and use case.</p>
+<hr />
+<p>If you are working on a demand forecasting problem and want help with it, see how I <a href="../../../../../services/">work with companies</a>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+      
+    </article>
+  </div>
+
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+        
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../../../2025/08/16/showering/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Showering">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Showering
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Franco Betteo
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://x.com/franbetteo" target="_blank" rel="noopener" title="x.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/fbetteo" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../../../..", "features": ["announce.dismiss", "content.code.annotate", "content.code.copy", "content.code.select", "content.tabs.link", "content.tooltips", "header.autohide", "navigation.expand", "navigation.footer", "navigation.indexes", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.prune", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../../../assets/javascripts/bundle.88dd0f4e.min.js"></script>
+      
+        <script src="../../../../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
