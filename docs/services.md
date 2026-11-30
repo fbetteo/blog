@@ -3,13 +3,13 @@ hide:
   - navigation
   - toc
   - footer
-title: AI Consulting Services for Retail and CPG
-description: Work with Franco Betteo on AI opportunity assessment, prototype development, or ongoing technical guidance for retail and CPG teams.
+title: AI Consulting and Development Services
+description: Work with Franco Betteo to assess, build, and evaluate AI and machine learning systems, from a first prototype to ongoing technical guidance.
 ---
 
 # AI consulting services
 
-I work with retail and CPG teams that have a business problem, data, and a question about whether AI or machine learning can help. Engagements start by defining the decision or workflow to improve, the evidence needed to judge success, and the people who will use the result.
+I work with teams that have a business problem, data, and a question about whether AI or machine learning can help, and I build the system when it can. Most of my experience is in retail and CPG; the same approach works in other industries. Engagements start by defining the decision or workflow to improve, the evidence needed to judge success, and the people who will use the result.
 
 [See selected client work](projects/index.md) · [Book an introductory call](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true)
 

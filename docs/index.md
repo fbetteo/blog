@@ -3,17 +3,29 @@ hide:
   - navigation
   - toc
   - footer
-title: AI Consultant for Retail and CPG
-description: Franco Betteo helps retail and CPG teams evaluate and build useful AI and machine learning systems. See selected projects and ways to work together.
+title: AI Engineer and Consultant
+description: Franco Betteo is an AI engineer who designs, builds, and evaluates AI and machine learning systems, with deep experience in retail and CPG.
 ---
 
-# AI consulting for retail and CPG teams
+<div class="hero" markdown>
 
-I’m Franco Betteo, an AI engineer and senior data scientist. I help teams turn a specific business problem into an AI or machine learning system they can evaluate, use, and maintain.
+<div class="hero__text" markdown>
 
-My work spans demand forecasting, optimization, pricing analysis, segmentation, product discovery, and applied AI. I have worked at Nielsen, InsiteAI, and Despegar, and with teams ranging from startups to the University of Oxford.
+# I build AI systems that solve real business problems
 
-[See selected projects](projects/index.md){ .md-button .md-button--primary } [Explore consulting services](services.md){ .md-button }
+I’m Franco Betteo, an AI engineer and senior data scientist. I design, build, and evaluate AI and machine learning systems, from language model applications to forecasting and optimization. My deepest experience is in retail and CPG, and I work with teams in any industry.
+
+[Book a 30-minute introduction](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true){ .md-button .md-button--primary } [See selected projects](projects/index.md){ .md-button }
+
+</div>
+
+![Franco Betteo](public/img/franco.jpg){ .hero__photo width="600" height="600" }
+
+</div>
+
+<p class="credibility">Worked with <strong>Nielsen</strong> · <strong>University of Oxford</strong> · <strong>Despegar</strong> · <strong>InsiteAI</strong></p>
+
+My work spans demand forecasting, optimization, pricing analysis, segmentation, product discovery, and applied AI, for teams ranging from startups to large companies.
 
 ## Where I can help
 
@@ -27,7 +39,7 @@ I work directly with your team and explain the tradeoffs behind the solution. Th
 
 Much of my consulting work is for private clients, so I cannot share their data, code, or a public demo. Here are the kinds of decisions and workflows I have worked on:
 
-- **Demand forecasting:** predicting future demand with gradient-boosted models, including LightGBM, so teams can plan with a view of likely demand.
+- **Demand forecasting:** predicting future demand with gradient-boosted models, including LightGBM, so teams can plan with a view of likely demand. [How I approach it](writing/posts/demand-forecasting-model.md).
 - **Optimization:** using linear optimization with PuLP to compare feasible choices under business constraints.
 - **Pricing and segmentation:** analyzing price elasticity and grouping customers or products with methods such as k-means and DBSCAN to support more targeted decisions.
 - **Visual product discovery:** using image embeddings to find similar items in an ecommerce catalog.
@@ -66,7 +78,7 @@ I built an image similarity system to help a retailer find related products in i
 
 ## Discuss a project
 
-If you have a retail, CPG, or applied AI problem, send me a short description of the decision or workflow you want to improve, the data you have, and your timeline. I’ll tell you whether I can help and suggest a sensible first step.
+If you have an AI or machine learning problem, in retail, CPG, or any other industry, send me a short description of the decision or workflow you want to improve, the data you have, and your timeline. I’ll tell you whether I can help and suggest a sensible first step.
 
 [Book a 30-minute introduction](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true){ .md-button .md-button--primary } or email [francobetteo@gmail.com](mailto:francobetteo@gmail.com).
 

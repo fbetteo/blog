@@ -4,12 +4,14 @@ hide:
   - toc
   - footer
 title: About Franco Betteo
-description: Franco Betteo is an AI engineer and senior data scientist who has worked at Nielsen, InsiteAI, and Despegar, and consults for retail and CPG teams.
+description: Franco Betteo is an AI engineer and senior data scientist who has worked at Nielsen, InsiteAI, and Despegar, and builds AI and machine learning systems for companies, with deep experience in retail and CPG.
 ---
 
 # About me
 
-I’m Franco Betteo, an AI engineer and senior data scientist. I help teams turn a specific business problem into an AI or machine learning system they can evaluate, use, and maintain.
+![Franco Betteo](public/img/franco.jpg){ .about-photo width="600" height="600" }
+
+I’m Franco Betteo, an AI engineer and senior data scientist. I design and build AI and machine learning systems that teams can evaluate, use, and maintain.
 
 ## Background
 
@@ -36,6 +38,6 @@ I have been [writing about statistics and machine learning](writing/index.md) si
 
 ## Get in touch
 
-If you have a retail, CPG, or applied AI problem, see [how I work with clients](services.md) or [book a 30-minute introduction](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true){ .md-button .md-button--primary }
+If you have an AI or machine learning problem in any industry, see [how I work with clients](services.md) or [book a 30-minute introduction](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true){ .md-button .md-button--primary }
 
 You can also email [francobetteo@gmail.com](mailto:francobetteo@gmail.com) or find me on [GitHub](https://github.com/fbetteo) and [X](https://x.com/franbetteo).

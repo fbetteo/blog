@@ -14,6 +14,7 @@ Much of my client work is private. The examples below describe the problem and a
 I have built models to predict future demand using gradient-boosted trees, including LightGBM. The business question is how to turn a forecast into a better planning decision. A useful engagement defines the forecast horizon, a simple baseline, the cost of errors, and how the forecast will be used before choosing a model. 
 Working properly with features, creating relevant ones and knowing best practices (with sources backing up) is where the distinctive value comes from, aka: experience. 
 Good evaluations in testing ensuring no form of leakage is present is also important. That's not big news, but you would be surprised how common it is and then reality doesn't match your expected values.
+I wrote up the approach in more detail in [how to build a demand forecasting model](../writing/posts/demand-forecasting-model.md).
 
 ### Decisions under constraints
 
