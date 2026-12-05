@@ -6,7 +6,7 @@ categories:
 comments: true
 date: 2025-01-26
 description: How I organise my obsidian content. 
-draft: false
+draft: true
 slug: obsidian-workflow
 tags:
 - Work-Life Balance

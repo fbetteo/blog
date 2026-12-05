@@ -5,13 +5,13 @@ description: Selected AI, machine learning, and software projects by Franco Bett
 
 # Selected projects
 
-Much of my client work is private. The examples below describe the problem and approach without exposing client data, code, or unverified results. A public demo is available for some projects, but it is not a requirement for the work to be relevant to your team.
+Much of my work is private. The examples below describe the problem and approach without exposing company data, code, or unverified results. A public demo is available for some projects, but not for most.
 
-## Selected private client work
+## Selected private work
 
 ### Demand forecasting
 
-I have built models to predict future demand using gradient-boosted trees, including LightGBM. The business question is how to turn a forecast into a better planning decision. A useful engagement defines the forecast horizon, a simple baseline, the cost of errors, and how the forecast will be used before choosing a model. 
+I have built models to predict future demand using gradient-boosted trees, including LightGBM. The business question is how to turn a forecast into a better planning decision. A useful project defines the forecast horizon, a simple baseline, the cost of errors, and how the forecast will be used before choosing a model. 
 Working properly with features, creating relevant ones and knowing best practices (with sources backing up) is where the distinctive value comes from, aka: experience. 
 Good evaluations in testing ensuring no form of leakage is present is also important. That's not big news, but you would be surprised how common it is and then reality doesn't match your expected values.
 I wrote up the approach in more detail in [how to build a demand forecasting model](../writing/posts/demand-forecasting-model.md).
@@ -26,7 +26,7 @@ I have worked on price elasticity analysis and clustering with methods including
 
 ### Ecommerce image similarity
 
-A catalog search system that retrieves visually similar products using image embeddings, FAISS, and an API. The client implementation is private; the linked demo is a portfolio example of the approach.
+A catalog search system that retrieves visually similar products using image embeddings, FAISS, and an API. The production implementation is private; the linked demo is a portfolio example of the approach.
 
 [Read the project](ecommerce-image-similarity.md) · [Read the technical article](../writing/posts/ml-image-similarity-ecommerce.md) · [Try the demo](https://huggingface.co/spaces/fbetteo/fashion_similarity)
 
@@ -41,4 +41,4 @@ A product I build and operate for extracting available transcripts from individu
 - [Sportsjobs Online](https://sportsjobs.online): a job board for sports analytics and data roles that I build and operate.
 - [NBA salaries model](../nba_salaries/index.html): an interactive legacy modeling project.
 
-If one of these resembles a problem your team has, [see how we can work together](../services.md) or [email me](mailto:francobetteo@gmail.com).
+Questions about any of these? [Email me](mailto:francobetteo@gmail.com).

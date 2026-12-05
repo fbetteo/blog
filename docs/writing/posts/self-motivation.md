@@ -6,7 +6,7 @@ categories:
 comments: true
 date: 2024-12-03
 description: How motivation shapes my days.
-draft: false
+draft: true
 slug: motivation
 tags:
 - Mental Health

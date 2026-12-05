@@ -186,6 +186,3 @@ Or, as a different flavor, a CLI that is called on an instance that is spun up a
 
 Many approaches are available, and they need to be customized for your specific needs and use case.
 
----
-
-If you are working on a demand forecasting problem and want help with it, see how I [work with companies](../../services.md).

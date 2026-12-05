@@ -65,4 +65,4 @@ By leveraging pretrained image models and efficient similarity search with Faiss
 
 ## From technical approach to business use
 
-For the project scope, what was built, and what is known about its use, see the [ecommerce image similarity project](../../projects/ecommerce-image-similarity.md). If your team wants to test visual product search on its own catalog, see my [AI consulting services](../../services.md).
+For the project scope, what was built, and what is known about its use, see the [ecommerce image similarity project](../../projects/ecommerce-image-similarity.md).

@@ -7,7 +7,7 @@ comments: true
 date: 2024-06-04
 description: A personal journey exploring the struggle of a machine learning engineer
   as he faces the consequences of overwork and lack of motivation.
-draft: false
+draft: true
 slug: reflections-on-quitting
 tags:
 - Mental Health

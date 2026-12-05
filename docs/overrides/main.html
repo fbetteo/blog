@@ -31,7 +31,7 @@
 <meta name="twitter:image" content="{{ og_image }}">
 
 {#- Structured data: who you are and what you offer, on the pages that matter -#}
-{%- if page.url in ["", "about/", "services/"] %}
+{%- if page.url in ["", "about/"] %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,16 +44,6 @@
       "jobTitle": "AI Engineer and Senior Data Scientist",
       "knowsAbout": ["AI engineering", "Machine learning", "Language model applications", "Demand forecasting", "Optimization", "Pricing analysis", "Retail and CPG analytics"],
       "sameAs": ["https://github.com/fbetteo", "https://x.com/franbetteo"]
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": "{{ config.site_url }}#service",
-      "name": "Franco Betteo AI Engineering and Consulting",
-      "url": "{{ config.site_url }}services/",
-      "description": "Design, development, and evaluation of AI and machine learning systems, with deep experience in retail and CPG: opportunity assessment, prototypes and implementation, and ongoing technical guidance.",
-      "provider": { "@id": "{{ config.site_url }}#person" },
-      "areaServed": "Worldwide",
-      "email": "francobetteo@gmail.com"
     }
   ]
 }

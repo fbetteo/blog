@@ -6,7 +6,6 @@ site_description: "Franco Betteo is an AI engineer who builds and evaluates AI a
 copyright: Copyright &copy; 2026 Franco Betteo
 nav:
   - Home: index.md
-  - Services: services.md
   - Projects:
     - projects/index.md
     - Ecommerce image similarity: projects/ecommerce-image-similarity.md
@@ -142,5 +141,7 @@ extra:
 
 # Ensure the CNAME file is included in the build
 use_directory_urls: true
+exclude_docs: |
+  services.md
 extra_files:
   - CNAME

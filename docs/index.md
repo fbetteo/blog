@@ -3,7 +3,7 @@ hide:
   - navigation
   - toc
   - footer
-title: AI Engineer and Consultant
+title: AI Engineer
 description: Franco Betteo is an AI engineer who designs, builds, and evaluates AI and machine learning systems, with deep experience in retail and CPG.
 ---
 
@@ -13,9 +13,9 @@ description: Franco Betteo is an AI engineer who designs, builds, and evaluates 
 
 # I build AI systems that solve real business problems
 
-I’m Franco Betteo, an AI engineer and senior data scientist. I design, build, and evaluate AI and machine learning systems, from language model applications to forecasting and optimization. My deepest experience is in retail and CPG, and I work with teams in any industry.
+I’m Franco Betteo, an AI engineer and senior data scientist. I design, build, and evaluate AI and machine learning systems, from language model applications to forecasting and optimization. My deepest experience is in retail and CPG.
 
-[Book a 30-minute introduction](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true){ .md-button .md-button--primary } [See selected projects](projects/index.md){ .md-button }
+[See selected projects](projects/index.md){ .md-button .md-button--primary } [Read my writing](writing/index.md){ .md-button }
 
 </div>
 
@@ -27,24 +27,22 @@ I’m Franco Betteo, an AI engineer and senior data scientist. I design, build, 
 
 My work spans demand forecasting, optimization, pricing analysis, segmentation, product discovery, and applied AI, for teams ranging from startups to large companies.
 
-## Where I can help
+## How I work
 
-- **Find a worthwhile use case.** Assess the data, expected value, risks, and a practical first experiment.
-- **Build and evaluate a prototype.** Work with your team to test whether an approach solves the actual problem before planning production work.
-- **Improve an existing system.** Review model quality, data pipelines, evaluation, and the path to reliable use.
+- **Start from the decision.** Define the problem, the data available, and how success will be measured before choosing a model.
+- **Build a simple baseline first.** Add complexity only when the evidence supports it.
+- **Evaluate honestly.** Check for leakage and test against how the system will actually be used.
 
-I work directly with your team and explain the tradeoffs behind the solution. The goal is a system your team can understand and improve.
+The goal is a system the team understands and can keep improving.
 
 ## Selected work
 
-Much of my consulting work is for private clients, so I cannot share their data, code, or a public demo. Here are the kinds of decisions and workflows I have worked on:
+Much of my work has been for private companies, so I cannot share their data or code. Here are the kinds of decisions and workflows I have worked on:
 
 - **Demand forecasting:** predicting future demand with gradient-boosted models, including LightGBM, so teams can plan with a view of likely demand. [How I approach it](writing/posts/demand-forecasting-model.md).
 - **Optimization:** using linear optimization with PuLP to compare feasible choices under business constraints.
 - **Pricing and segmentation:** analyzing price elasticity and grouping customers or products with methods such as k-means and DBSCAN to support more targeted decisions.
 - **Visual product discovery:** using image embeddings to find similar items in an ecommerce catalog.
-
-The [projects page](projects/index.md) explains what I can share and how these methods relate to a buyer's problem.
 
 ### Product discovery for an ecommerce catalog
 
@@ -52,13 +50,13 @@ I built an image similarity system to help a retailer find related products in i
 
 [Read the project](projects/ecommerce-image-similarity.md) · [Try the portfolio demo](https://huggingface.co/spaces/fbetteo/fashion_similarity)
 
-### A public product I build
+### Products I build
 
 [Download YouTube Transcripts](https://www.downloadyoutubetranscripts.com/) is a product I build and operate for extracting available transcripts from individual videos, channels, and playlists. It offers bulk processing and an API, including for teams preparing text for AI workflows.
 
 [Browse all projects](projects/index.md)
 
-## What clients have said
+## What people I've worked with say
 
 <div class="grid cards testimonials" markdown>
 
@@ -76,10 +74,10 @@ I built an image similarity system to help a retailer find related products in i
 
 </div>
 
-## Discuss a project
+## Writing
 
-If you have an AI or machine learning problem, in retail, CPG, or any other industry, send me a short description of the decision or workflow you want to improve, the data you have, and your timeline. I’ll tell you whether I can help and suggest a sensible first step.
+I have been [writing about statistics, machine learning, and building software](writing/index.md) since 2018. Some articles are in Spanish.
 
-[Book a 30-minute introduction](https://calendar.google.com/calendar/appointments/schedules/AcZssZ0JQSYOeX4y5slQlDYH66ugJq05Yx9Mj2gwfAOam5kfXNTRJZIZZUuJoHT-BsbKS-HgIM7M67ij?gv=true){ .md-button .md-button--primary } or email [francobetteo@gmail.com](mailto:francobetteo@gmail.com).
+## Contact
 
-I also [write about statistics, machine learning, and building software](writing/index.md). Some articles are in Spanish.
+Email me at [francobetteo@gmail.com](mailto:francobetteo@gmail.com) or find me on [GitHub](https://github.com/fbetteo) and [X](https://x.com/franbetteo).

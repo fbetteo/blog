@@ -6,7 +6,7 @@ categories:
 comments: true
 date: 2024-12-29
 description: How taking notes helped my productivity and reduced my frustration.
-draft: false
+draft: true
 slug: taking-notes
 tags:
 - Mental Health

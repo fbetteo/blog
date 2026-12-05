@@ -6,7 +6,7 @@ categories:
 comments: true
 date: 2025-08-16
 description: how showering will save us from brain death
-draft: false
+draft: true
 slug: showering
 tags:
 - Mental Health
